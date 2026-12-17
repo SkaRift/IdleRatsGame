@@ -7,3 +7,13 @@
 .pedestal img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 8px #0009)}
 .pedestal-top,.pedestal-column,.pedestal-base{display:none}
 @media(max-width:700px){.pedestal{height:30%;left:22%;right:22%;bottom:4%}.pedestal img{width:100%;height:100%}}
+
+/* Roster layout hardening: keep portrait cards compact even if older cached rules exist. */
+body.collection-body .collection-stage{isolation:isolate;min-width:0}
+body.collection-body .collection-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:12px!important;align-content:start;min-width:0}
+body.collection-body .collection-card{display:block!important;width:100%;min-width:0;min-height:0;appearance:none;-webkit-appearance:none;background:linear-gradient(145deg,#48402f,#27241d 70%)!important;color:#e8dcc2!important;border:1px solid #786443!important;padding:8px 7px 10px!important;text-align:center!important;white-space:normal!important}
+body.collection-body .collection-card img{display:block!important;width:100%!important;height:clamp(90px,13vw,155px)!important;max-height:155px!important;aspect-ratio:auto!important;object-fit:contain!important;background:transparent!important;margin:0 auto!important}
+body.collection-body .collection-card strong{display:block!important;font:16px var(--display)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body.collection-body .collection-card small{display:block!important}
+body.collection-body .collection-stage.revealed .collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:700px){body.collection-body .collection-grid,body.collection-body .collection-stage.revealed .collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}body.collection-body .collection-card img{height:95px!important;max-height:95px!important}body.collection-body .collection-stage.revealed .collection-card img{height:82px!important;max-height:82px!important}}
