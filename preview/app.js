@@ -3,7 +3,7 @@ const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".n
 if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));});}
 const grid=document.getElementById("rat-grid");if(!grid)return;
 if(typeof RATS==="undefined"){grid.innerHTML='<p class="loading">The roster could not be loaded.</p>';return;}
-const $=id=>document.getElementById(id),search=$("rat-search"),filters=$("rat-filters"),role=$("role-filter"),stars=$("star-filter"),count=$("collection-count"),stage=$("collection-stage"),details=$("character-details"),content=$("details-content"),featured=$("featured-rat"),aura=$("element-aura"),caption=$("featured-caption"),pedestal=$("pedestal");
+const $=id=>document.getElementById(id),search=$("rat-search"),filters=$("rat-filters"),role=$("role-filter"),stars=$("star-filter"),count=$("collection-count"),stage=$("collection-stage"),details=$("character-details"),content=$("details-content"),featured=$("featured-rat"),aura=$("element-aura"),caption=$("featured-caption"),pedestal=$("pedestal"),pedestalArt=$("pedestal-art");
 let element="all",query="",selected=null;
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const colors={Fire:"#ef7544",Water:"#66bce9",Earth:"#b88a5b",Light:"#f3d77b",Dark:"#a88ad8"};
@@ -15,7 +15,7 @@ function render(){
  if(!matches.length)grid.innerHTML='<p class="loading">No recruits match those filters.</p>';
 }
 function openRat(r){
- selected=r;const color=colors[r.e]||"#d4b46b";stage.classList.add("revealed");details.classList.add("open");details.setAttribute("aria-hidden","false");
+ selected=r;const color=colors[r.e]||"#d4b46b";if(pedestalArt)pedestalArt.src="../img/ped_"+String(r.e).toLowerCase()+".webp";stage.classList.add("revealed");details.classList.add("open");details.setAttribute("aria-hidden","false");
  featured.src="../"+r.img;featured.alt=r.n;aura.style.setProperty("--flash-color",color);aura.style.background="radial-gradient(ellipse, "+color+"66, transparent 68%)";
  caption.innerHTML='<span>'+esc(r.e)+' / '+esc(r.r)+'</span><strong>'+esc(r.n)+'</strong>';
  pedestal.classList.remove("animate");featured.classList.remove("animate");void featured.offsetWidth;pedestal.classList.add("animate");featured.classList.add("animate");
