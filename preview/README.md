@@ -6,7 +6,7 @@ This is an isolated redesign concept in `/preview/`. It does not replace or modi
 
 - `index.html` — Home / promotional landing page
 - `gameplay.html` — Game systems, progression and locations
-- `heroes.html` — Searchable and filterable hero roster preview
+- `roster.html` — Searchable and filterable scavenger roster preview
 - `community.html` — Community and social destinations
 
 ## Preview
@@ -18,7 +18,7 @@ GitHub Pages may take a few minutes to publish changes.
 ## Notes
 
 - Uses existing character artwork from `../img/` and shared roster data from `../rats.js`.
-- Hero cards link to the existing full roster at `../roster.html`.
+- Scavenger cards link to the existing full roster at `../roster.html`.
 - The original root website files remain untouched.
 - Gameplay feature illustrations are design elements, not screenshots of actual gameplay.
 - No build step, backend, or JavaScript framework is required.
