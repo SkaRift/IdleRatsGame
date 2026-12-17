@@ -32,7 +32,7 @@ async function fitFeaturedRat(src){
  const frame=featured.parentElement.getBoundingClientRect();
  const unit=Math.min(frame.width,frame.height);
  if(bounds&&unit>0){
-  const desktop=window.matchMedia('(min-width:651px)').matches;const feet=desktop ? 0.70 : 0.80,maxHeight=.86,maxWidth=.80;
+  const desktop=window.matchMedia('(min-width:651px)').matches;const feet=desktop ? 0.74 : 0.76,maxHeight=.86,maxWidth=.80;
   const bw=Math.max(bounds.cx-bounds.x0,bounds.x1-bounds.cx)*2;
   const bh=bounds.y1-bounds.y0;
   const scale=Math.min(unit*maxWidth/bw,unit*maxHeight/bh);
@@ -71,11 +71,23 @@ function openRat(r){
  }
 }
 function closeRat(){
+ const mobile=window.matchMedia("(max-width:650px)").matches;
+ const returnName=selectedName;
  details.classList.remove("open");details.setAttribute("aria-hidden","true");
- if(window.matchMedia("(max-width:650px)").matches){
-  setTimeout(()=>{const lastCard=Array.from(grid.querySelectorAll("[data-rat]")).find(card=>card.dataset.rat===selectedName);if(lastCard){const targetY=lastCard.getBoundingClientRect().top+window.scrollY-Math.max(90,(window.innerHeight-lastCard.offsetHeight)/2);window.scrollTo({top:targetY,behavior:"smooth"});}else{window.scrollTo({top:lastRosterScrollY,behavior:"smooth"});}},380);
- }else{
-  selected=null;selectedName=null;stage.classList.remove("revealed");featured.classList.remove("animate");pedestal.classList.remove("animate");featured.removeAttribute("style");pedestal.style.width="";caption.innerHTML='<span>SELECT A RECRUIT</span><strong>YOUR LEGEND STARTS HERE</strong>';render();
+ selected=null;selectedName=null;stage.classList.remove("revealed");
+ featured.classList.remove("animate");pedestal.classList.remove("animate");
+ featured.removeAttribute("style");pedestal.style.width="";
+ caption.innerHTML='<span>SELECT A RECRUIT</span><strong>YOUR LEGEND STARTS HERE</strong>';
+ render();
+ if(mobile){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const lastCard=Array.from(grid.querySelectorAll("[data-rat]")).find(card=>card.dataset.rat===returnName);
+   if(lastCard){
+    const rect=lastCard.getBoundingClientRect();
+    const targetY=rect.top+window.scrollY-Math.max(90,(window.innerHeight-rect.height)/2);
+    window.scrollTo({top:Math.max(0,targetY),behavior:"smooth"});
+   }else window.scrollTo({top:lastRosterScrollY,behavior:"smooth"});
+  }));
  }
 }
 grid.addEventListener("click",e=>{const card=e.target.closest("[data-rat]");if(!card)return;const r=RATS.find(x=>x.n===card.dataset.rat);if(r)openRat(r);});
