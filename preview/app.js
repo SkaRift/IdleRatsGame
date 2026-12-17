@@ -32,7 +32,7 @@ async function fitFeaturedRat(src){
  const frame=featured.parentElement.getBoundingClientRect();
  const unit=Math.min(frame.width,frame.height);
  if(bounds&&unit>0){
-  const desktop=window.matchMedia('(min-width:651px)').matches;const feet=desktop?.70:.80,maxHeight=.86,maxWidth=.80;
+  const desktop=window.matchMedia('(min-width:651px)').matches;const feet=desktop ? 0.70 : 0.80,maxHeight=.86,maxWidth=.80;
   const bw=Math.max(bounds.cx-bounds.x0,bounds.x1-bounds.cx)*2;
   const bh=bounds.y1-bounds.y0;
   const scale=Math.min(unit*maxWidth/bw,unit*maxHeight/bh);
