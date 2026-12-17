@@ -123,19 +123,19 @@ body.collection-body .footer{margin-top:30px}
 }
 @media(prefers-reduced-motion:reduce){body.collection-body .collection-browser,body.collection-body .hero-display,body.collection-body .character-details{transition:none}body.collection-body .pedestal.animate,body.collection-body .featured-rat.animate{animation:none;opacity:1;transform:none}}
 
-
-/* Final alignment pass: match the original roster's transparent-art fit logic. */
-body.collection-body .hero-display{overflow:visible}
-body.collection-body .featured-rat{left:0;top:0;bottom:auto;width:80%;height:80%;max-width:none;max-height:none;object-fit:fill;transform-origin:center bottom}
-body.collection-body .pedestal{left:12%;right:12%;bottom:7%;height:25%;width:auto}
-body.collection-body .pedestal img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
-body.collection-body .collection-stage.revealed .character-details{left:43.5%;right:auto;width:54%;top:5%;height:90%}
-@media(max-width:900px) and (min-width:651px){
- body.collection-body .collection-stage.revealed .character-details{left:40.5%;right:auto;width:57%;top:5%;height:90%}
-}
+/* Preserve character art aspect ratio; sizing is calculated in pixels against a square frame. */
+body.collection-body .hero-display{overflow:visible;isolation:isolate}
+body.collection-body .featured-rat{position:absolute;display:block;left:50%;top:auto;bottom:auto;width:auto;height:auto;max-width:none;max-height:none;object-fit:contain;object-position:center center;transform-origin:center bottom}
+body.collection-body .pedestal{position:absolute;z-index:2;left:50%;right:auto;bottom:7%;width:auto;height:auto;display:block;opacity:0;transform:translate(-50%,18px);transform-origin:center bottom}
+body.collection-body .pedestal img{display:block;width:100%;height:auto;max-width:none;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 8px #0008)}
+body.collection-body .pedestal.animate{animation:pedestal-arrive .65s ease-out forwards}
+body.collection-body .featured-rat.animate{animation:rat-arrive .62s cubic-bezier(.18,.82,.25,1.18) .12s forwards,element-flash .55s ease-out .12s}
+body.collection-body .character-details{scroll-margin-top:84px}
 @media(max-width:650px){
- body.collection-body .collection-stage.revealed .hero-display{position:relative;display:block;left:auto;top:auto;bottom:auto;width:100%;height:340px;min-height:340px;order:0;overflow:visible}
- body.collection-body .collection-stage.revealed .pedestal{left:20%;right:20%;bottom:4%;height:30%;width:auto}
+ body.collection-body .collection-stage.revealed .hero-display{position:relative;display:block;left:auto;top:auto;bottom:auto;width:100%;height:340px;min-height:340px;order:0;overflow:visible;flex:0 0 340px}
  body.collection-body .collection-stage.revealed .featured-rat{max-width:none;max-height:none}
+ body.collection-body .collection-stage.revealed .pedestal{left:50%;right:auto;bottom:7%;height:auto}
  body.collection-body .collection-stage.revealed .character-details{position:absolute;top:352px;left:5%;right:5%;width:90%;height:min(72vh,680px);max-height:calc(100svh - 100px);z-index:8}
+ body.collection-body .collection-stage.revealed .collection-browser{order:1}
 }
+@media(prefers-reduced-motion:reduce){body.collection-body .pedestal.animate,body.collection-body .featured-rat.animate{animation:none;opacity:1;transform:none}}
