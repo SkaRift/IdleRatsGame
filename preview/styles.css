@@ -139,3 +139,6 @@ body.collection-body .character-details{scroll-margin-top:84px}
  body.collection-body .collection-stage.revealed .collection-browser{order:1}
 }
 @media(prefers-reduced-motion:reduce){body.collection-body .pedestal.animate,body.collection-body .featured-rat.animate{animation:none;opacity:1;transform:none}}
+
+@keyframes pedestal-arrive{to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){body.collection-body .pedestal.animate{transform:translateX(-50%)}}
