@@ -16,7 +16,7 @@ function render(){
 }
 function openRat(r){
  selected=r;const color=colors[r.e]||"#d4b46b";if(pedestalArt)pedestalArt.src="../img/ped_"+String(r.e).toLowerCase()+".webp";stage.classList.add("revealed");details.classList.add("open");details.setAttribute("aria-hidden","false");
- featured.src="../"+r.img;featured.alt=r.n;aura.style.setProperty("--flash-color",color);aura.style.background="radial-gradient(ellipse, "+color+"66, transparent 68%)";
+ featured.src="../"+r.img;featured.alt=r.n;featured.style.setProperty("--element-color",color);aura.style.setProperty("--flash-color",color);aura.style.background="radial-gradient(ellipse, "+color+"66, transparent 68%)";
  caption.innerHTML='<span>'+esc(r.e)+' / '+esc(r.r)+'</span><strong>'+esc(r.n)+'</strong>';
  pedestal.classList.remove("animate");featured.classList.remove("animate");void featured.offsetWidth;pedestal.classList.add("animate");featured.classList.add("animate");
  const skills=Array.isArray(r.k)?r.k:[];
