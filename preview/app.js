@@ -6,6 +6,7 @@ if(typeof RATS==="undefined"){grid.innerHTML='<p class="loading">The roster coul
 const $=id=>document.getElementById(id),search=$("rat-search"),filters=$("rat-filters"),role=$("role-filter"),stars=$("star-filter"),count=$("collection-count"),stage=$("collection-stage"),details=$("character-details"),content=$("details-content"),featured=$("featured-rat"),aura=$("element-aura"),caption=$("featured-caption"),pedestal=$("pedestal"),pedestalArt=$("pedestal-art");
 let element="all",query="",selected=null;
 const fitCache={};
+let selectedName=null;
 function measureRat(src){
  return new Promise(resolve=>{
   if(fitCache[src]) return resolve(fitCache[src]);
@@ -31,7 +32,7 @@ async function fitFeaturedRat(src){
  const frame=featured.parentElement.getBoundingClientRect();
  const unit=Math.min(frame.width,frame.height);
  if(bounds&&unit>0){
-  const feet=.90,maxHeight=.96,maxWidth=.80;
+  const feet=.80,maxHeight=.86,maxWidth=.80;
   const bw=Math.max(bounds.cx-bounds.x0,bounds.x1-bounds.cx)*2;
   const bh=bounds.y1-bounds.y0;
   const scale=Math.min(unit*maxWidth/bw,unit*maxHeight/bh);
@@ -57,7 +58,7 @@ function render(){
  if(!matches.length)grid.innerHTML='<p class="loading">No recruits match those filters.</p>';
 }
 function openRat(r){
- selected=r;const color=colors[r.e]||"#d4b46b";if(pedestalArt)pedestalArt.src="../img/ped_"+String(r.e).toLowerCase()+".webp";stage.classList.add("revealed");details.classList.add("open");details.setAttribute("aria-hidden","false");
+ selected=r;selectedName=r.n;const color=colors[r.e]||"#d4b46b";if(pedestalArt)pedestalArt.src="../img/ped_"+String(r.e).toLowerCase()+".webp";stage.classList.add("revealed");details.classList.add("open");details.setAttribute("aria-hidden","false");
  featured.alt=r.n;featured.style.setProperty("--element-color",color);fitFeaturedRat("../"+r.img);aura.style.setProperty("--flash-color",color);aura.style.background="radial-gradient(ellipse, "+color+"66, transparent 68%)";
  caption.innerHTML='<span>'+esc(r.e)+' / '+esc(r.r)+'</span><strong>'+esc(r.n)+'</strong>';
  pedestal.classList.remove("animate");featured.classList.remove("animate");void featured.offsetWidth;pedestal.classList.add("animate");featured.classList.add("animate");
@@ -65,15 +66,15 @@ function openRat(r){
  content.innerHTML='<div class="detail-kicker">RECRUIT DOSSIER / '+esc(r.e)+'</div><div class="detail-title-row"><div><h2>'+esc(r.n)+'</h2><p>'+esc(r.t||"A member of the crew")+'</p></div><span class="detail-rank">'+starsFor(r.s)+'</span></div><div class="detail-tags"><span>'+esc(r.e)+'</span><span>'+esc(r.r)+'</span><span>'+esc(r.s)+' STAR</span></div><p class="detail-bio">'+esc(r.b||"No biography has been recorded yet.")+'</p><div class="detail-rule"></div><h3>ABILITIES</h3>'+skills.map((k,i)=>'<article class="skill-entry"><span class="skill-number">0'+(i+1)+'</span><div><strong>'+esc(k[0])+'</strong><p>'+esc(k[1])+'</p></div></article>').join("")+(r.a?'<div class="detail-rule"></div><h3>LEADER AURA</h3><article class="skill-entry aura-entry"><span class="skill-number">✦</span><div><strong>COMMANDING PRESENCE</strong><p>'+esc(r.a)+'</p></div></article>':'');
  render();
  if(window.matchMedia("(max-width:650px)").matches){
-  requestAnimationFrame(()=>requestAnimationFrame(()=>details.scrollIntoView({behavior:"smooth",block:"start"})));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const hero=stage.querySelector(".hero-display");const pageTop=hero.getBoundingClientRect().top+window.scrollY-8;window.scrollTo({top:pageTop,behavior:"smooth"});}));
  }
 }
 function closeRat(){
  details.classList.remove("open");details.setAttribute("aria-hidden","true");
  if(window.matchMedia("(max-width:650px)").matches){
-  requestAnimationFrame(()=>stage.querySelector(".hero-display").scrollIntoView({behavior:"smooth",block:"center"}));
+  requestAnimationFrame(()=>{const lastCard=Array.from(grid.querySelectorAll("[data-rat]")).find(card=>card.dataset.rat===selectedName);if(lastCard)lastCard.scrollIntoView({behavior:"smooth",block:"center"});});
  }else{
-  selected=null;stage.classList.remove("revealed");featured.classList.remove("animate");pedestal.classList.remove("animate");featured.removeAttribute("style");pedestal.style.width="";caption.innerHTML='<span>SELECT A RECRUIT</span><strong>YOUR LEGEND STARTS HERE</strong>';render();
+  selected=null;selectedName=null;stage.classList.remove("revealed");featured.classList.remove("animate");pedestal.classList.remove("animate");featured.removeAttribute("style");pedestal.style.width="";caption.innerHTML='<span>SELECT A RECRUIT</span><strong>YOUR LEGEND STARTS HERE</strong>';render();
  }
 }
 grid.addEventListener("click",e=>{const card=e.target.closest("[data-rat]");if(!card)return;const r=RATS.find(x=>x.n===card.dataset.rat);if(r)openRat(r);});
