@@ -170,8 +170,8 @@ body.collection-body .character-details{scroll-margin-top:84px}
 
 /* Animated loot sprites and full Arena rank progression row. */
 .loot-sprite{background-position:0 0;animation:loot-sprite-play 1.25s steps(1,end) infinite}
-.cheddar-sprite{background-size:1000% 100%;animation-name:cheddar-play;animation-duration:1.3s}
-.scrap-sprite{background-size:800% 100%;animation-name:scrap-play;animation-duration:1.1s}
+.cheddar-sprite{background-size:1000% 100%;animation-name:cheddar-play;animation-duration:1.3s;animation-timing-function:steps(10,end)}
+.scrap-sprite{background-size:800% 100%;animation-name:scrap-play;animation-duration:1.1s;animation-timing-function:steps(8,end)}
 @keyframes cheddar-play{from{background-position:0 0}to{background-position:100% 0}}
 @keyframes scrap-play{from{background-position:0 0}to{background-position:100% 0}}
 .arena-rank-row{width:100%;display:flex;align-items:center;justify-content:center;gap:clamp(3px,1.1vw,12px);padding:0 12px}
