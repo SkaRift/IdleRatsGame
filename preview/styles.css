@@ -103,7 +103,7 @@ body.collection-body .footer{margin-top:30px}
 }
 @media(max-width:650px){
  body.collection-body .collection-main{padding:20px 10px}
- body.collection-body .collection-heading{padding:0 8px;margin-bottom:0}body.collection-body:has(.collection-stage.revealed) .collection-heading{margin-bottom:60px}
+ body.collection-body .collection-heading{padding:0 8px;margin-bottom:0}body.collection-body:has(.collection-stage.revealed) .collection-heading{margin-bottom:85px}
  body.collection-body .collection-heading p{font-size:11px}
  body.collection-body .collection-counter{font-size:8px}
  body.collection-body .collection-counter strong{font-size:30px}
