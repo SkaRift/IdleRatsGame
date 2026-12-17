@@ -142,3 +142,24 @@ body.collection-body .character-details{scroll-margin-top:84px}
 
 @keyframes pedestal-arrive{to{opacity:1;transform:translate(-50%,0)}}
 @media(prefers-reduced-motion:reduce){body.collection-body .pedestal.animate{transform:translateX(-50%)}}
+
+/* Position dossier over the center of the shifted roster column. */
+@media(min-width:651px){
+ body.collection-body .collection-stage.revealed .character-details{left:49.5%;right:auto;width:42%;top:5%;height:90%}
+ body.collection-body .collection-stage.revealed .hero-display{transform:translateY(-6%)}
+ body.collection-body .collection-stage.revealed .pedestal{bottom:16%}
+}
+@media(min-width:651px) and (max-width:900px){
+ body.collection-body .collection-stage.revealed .character-details{left:43%;right:auto;width:53%}
+}
+@media(max-width:650px){
+ body.collection-body .collection-stage.revealed{display:flex;flex-direction:column;gap:14px}
+ body.collection-body .collection-stage.revealed .hero-display{order:0;transform:none}
+ body.collection-body .collection-stage.revealed .character-details{
+  position:relative;order:1;inset:auto;display:block;left:auto;right:auto;top:auto;
+  width:100%;height:min(72vh,680px);max-height:calc(100svh - 100px);
+  flex:0 0 auto;margin:0;z-index:5
+ }
+ body.collection-body .collection-stage.revealed .collection-browser{order:2}
+ body.collection-body .collection-stage.revealed .pedestal{bottom:14%}
+}
