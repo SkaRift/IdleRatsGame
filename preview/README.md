@@ -1,18 +1,24 @@
-# Idle Rats — website redesign preview
+# Idle Rats — multi-page website redesign preview
 
-This is an isolated redesign concept. It lives in `/preview/` and does not replace or modify the current homepage, stylesheet, roster page, or shared game data.
+This is an isolated redesign concept in `/preview/`. It does not replace or modify the current website at the repository root.
+
+## Pages
+
+- `index.html` — Home / promotional landing page
+- `gameplay.html` — Game systems, progression and locations
+- `heroes.html` — Searchable and filterable hero roster preview
+- `community.html` — Community and social destinations
 
 ## Preview
 
-Once GitHub Pages publishes the commit, open:
-
 https://skarift.github.io/IdleRatsGame/preview/
+
+GitHub Pages may take a few minutes to publish changes.
 
 ## Notes
 
-- Uses the existing `../img/` character artwork and `../rats.js` roster data.
-- The roster preview is searchable and filterable by element; the full existing roster remains available at `../roster.html`.
-- Download, Discord, TikTok, YouTube, Instagram, and privacy links point to the existing destinations.
-- All visual game-mode panels are illustrative website design elements, not screenshots of actual gameplay.
-- No build step, backend, external JS framework, or new hosting is required.
-- The current website files at the repository root are intentionally untouched.
+- Uses existing character artwork from `../img/` and shared roster data from `../rats.js`.
+- Hero cards link to the existing full roster at `../roster.html`.
+- The original root website files remain untouched.
+- Gameplay feature illustrations are design elements, not screenshots of actual gameplay.
+- No build step, backend, or JavaScript framework is required.
