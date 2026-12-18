@@ -3,7 +3,7 @@
 The website for **Idle Rats**, the idle auto-battler by SkaRift.
 
 - `index.html`: home page (about the game, Google Play button, links)
-- `roster.html`: all 55 rats with portraits, roles, elements, starting stars, skills and leader auras. Tap any rat to open their file
+- `roster.html`: all 55+ rats with portraits, roles, elements, starting stars, skills and leader auras, plus a "Special Event Characters" row at the bottom (rats marked `"ev":1` in `rats.js`, e.g. the Year End Event's Father Time, Baby New Year and Saint Nicholmaus). Tap any rat to open their file
 - `site.css`: shared styles for both pages
 - Privacy policy lives at https://skarift.github.io/idlerats-legal/
 

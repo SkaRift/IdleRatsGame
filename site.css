@@ -73,6 +73,9 @@ header{display:grid;justify-items:center;text-align:center;gap:6px;margin-bottom
 
 /* ---- grid ---- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px 14px}
+/* "Special Event Characters": a full-width bar above the event rats' row. */
+.evbar{display:flex;align-items:center;gap:14px;margin:34px 0 18px;font-family:var(--display);font-weight:400;font-size:clamp(18px,3.6vw,24px);letter-spacing:.06em;text-transform:uppercase;color:var(--cheese);text-shadow:0 2px 0 var(--ink);text-align:center}
+.evbar::before,.evbar::after{content:"";flex:1;height:6px;border:2px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,var(--rust),var(--cheese),var(--rust));box-shadow:0 0 10px color-mix(in srgb,var(--cheese) 35%,transparent)}
 @media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}}
 .card{
   font:inherit;color:inherit;text-align:center;cursor:pointer;padding:10px 10px 12px;

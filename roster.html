@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Meet all 55 rats of Idle Rats, the idle auto-battler by SkaRift.">
-<link rel="stylesheet" href="site.css?v=6">
+<meta name="description" content="Meet the 55+ rats of Idle Rats, the idle auto-battler by SkaRift.">
+<link rel="stylesheet" href="site.css?v=7">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -31,7 +31,7 @@
   <a class="toplogo" href="./"><img src="img/logo.webp" alt="Idle Rats" width="640" height="479"></a>
   <header>
     <h1 class="gamelogo"><span class="sub">Roster</span></h1>
-    <p class="tag">All 55 recruits from the sewers. Tap a rat to read their file.</p>
+    <p class="tag">55+ recruits from the sewers, special event characters included. Tap a rat to read their file.</p>
   </header>
 
   <section class="panel filters" aria-label="Filter the roster">
@@ -43,6 +43,10 @@
 
   <main class="grid" id="grid"></main>
   <p class="empty" id="empty" hidden>No rats match those filters. Tap "All" to see everyone.</p>
+
+  <!-- Rats from limited-time events ("ev":1 in rats.js), in their own row below the main roster. -->
+  <h2 class="evbar" id="evBar"><span>Special Event Characters</span></h2>
+  <section class="grid" id="evGrid" aria-labelledby="evBar"></section>
 
   <p class="count" style="margin-top:18px">Star ratings show each rat's starting rank.</p>
   <footer class="foot"><span>Idle Rats © 2026 SkaRift</span><a href="./">Home</a><a href="roster.html">Roster</a><a href="https://skarift.github.io/idlerats-legal/">Privacy Policy</a></footer>
@@ -67,7 +71,7 @@
   </div>
 </dialog>
 
-<script src="rats.js?v=17"></script>
+<script src="rats.js?v=18"></script>
 <script>
 const EL = {Fire:"var(--fire)",Water:"var(--water)",Earth:"var(--earth)",Light:"var(--light)",Dark:"var(--dark)"};
 const ROLES = ["Guardian","Ranger","Artillerist","Bard"];
@@ -89,22 +93,24 @@ elRow.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{fEl=b
 roRow.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{fRo=b.dataset.v;render()}));
 stRow.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{fSt=b.dataset.v;render()}));
 
-const grid=document.getElementById("grid");
+const grid=document.getElementById("grid"),evGrid=document.getElementById("evGrid"),evBar=document.getElementById("evBar");
 RATS.forEach((r,i)=>{
   const b=document.createElement("button");b.type="button";b.className="panel card";b.dataset.i=i;
   b.style.setProperty("--c",EL[r.e]);
   b.setAttribute("aria-label",`${r.n}, ${r.e} ${r.r}, ${r.s} star. Open details`);
   b.innerHTML=`<div class="portrait"><span class="elem" title="${r.e}"></span><img src="${r.img}" alt="" loading="lazy" decoding="async"><span class="stars">${"★".repeat(r.s)}</span></div><div class="plate">${esc(r.n)}</div>`;
   b.addEventListener("click",()=>open(i));
-  grid.appendChild(b);
+  (r.ev?evGrid:grid).appendChild(b);
 });
 
 function render(){
-  let n=0;
-  grid.querySelectorAll(".card").forEach(c=>{
+  let n=0,ev=0;
+  document.querySelectorAll(".grid .card").forEach(c=>{
     const r=RATS[c.dataset.i];const ok=(fEl==="All"||r.e===fEl)&&(fRo==="All"||r.r===fRo)&&(fSt==="All"||String(r.s)===fSt);
-    c.hidden=!ok;if(ok)n++;
+    c.hidden=!ok;if(ok){n++;if(r.ev)ev++}
   });
+  // The event row and its bar only show when a filter leaves an event rat in it.
+  evBar.hidden=evGrid.hidden=ev===0;
   elRow.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fEl));
   roRow.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fRo));
   stRow.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fSt));
